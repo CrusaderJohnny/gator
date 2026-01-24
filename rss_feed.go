@@ -3,10 +3,13 @@ package main
 import (
 	"context"
 	"encoding/xml"
+	_ "gator/internal/database"
 	"html"
 	"io"
 	"net/http"
 	"time"
+
+	_ "github.com/google/uuid"
 )
 
 type RSSFeed struct {

@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"gator/internal/database"
-	"time"
 
 	"github.com/google/uuid"
 )
@@ -15,10 +14,8 @@ func handlerRegister(s *state, cmd command) error {
 	}
 	name := cmd.Args[0]
 	user, err := s.db.CreateUser(context.Background(), database.CreateUserParams{
-		ID:        uuid.New(),
-		CreatedAt: time.Now().UTC(),
-		UpdatedAt: time.Now().UTC(),
-		Name:      name,
+		ID:   uuid.New(),
+		Name: name,
 	})
 	if err != nil {
 		return fmt.Errorf("couldn't create user: %w", err)
